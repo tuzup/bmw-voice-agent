@@ -151,7 +151,7 @@ for res, col, lab in [
     ("key_management_service", SEC, "<b>KMS</b><br>encryption"),
     ("secrets_manager", SEC, "<b>Secrets Manager</b><br>A2A API key (CMK), credentials"),
     ("connect", ENG, "<b>Contact Lens</b><br>sentiment, PII redaction"),
-    ("cloudwatch", MGMT, "<b>CloudWatch</b><br>per-turn logs, alarms"),
+    ("cloudwatch", MGMT, "<b>CloudWatch</b><br>per-turn logs, alarms,<br>GenAI traces"),
     ("xray", MGMT, "<b>X-Ray</b><br>OpenTelemetry traces"),
     ("codepipeline", DEV, "<b>CodePipeline</b><br>eval gates releases"),
 ]:
@@ -204,6 +204,7 @@ rows = [
     ("tools.py gate, injected identifiers", "Gateway interceptor + Cedar + DynamoDB"),
     ("Mock MCP backends", "Gateway targets: Lambda, REST, MCP"),
     ("escalate_to_human + /console", "Case + priority → queue → agent workspace"),
+    ("Per-turn JSON log", "CloudWatch logs + GenAI observability (prompt, tool, token traces)"),
     ("Text-mode eval (24 calls)", "Same eval gates every release"),
 ]
 html = "<table style='font-size:11px;border-collapse:collapse'>" + "".join(
