@@ -1,0 +1,51 @@
+{
+  "_note": "Approved self-help steps. The agent may only say these steps. In production this is a managed knowledge base owned by the support content team.",
+  "playbooks": [
+    {
+      "topic": "public_charging",
+      "error_code": "CHG-E41",
+      "title": "Public charger stops or will not start (CHG-E41: communication with charging station interrupted)",
+      "steps": [
+        "Unplug the cable at the car, wait 10 seconds, plug it in firmly until it clicks, then start the session again.",
+        "Try a different charging point at the same location, if one is free.",
+        "Check in the My BMW app that charging is not limited by a departure timer or a charging target below the current level.",
+        "If it fails at several different operators, note the time and location of each attempt."
+      ],
+      "if_unresolved": "Create a case so a technician can review the charging logs."
+    },
+    {
+      "topic": "public_charging",
+      "error_code": null,
+      "title": "Public charging problems (general)",
+      "steps": [
+        "Check the charger's display or app for an error message and note it.",
+        "Re-plug the cable firmly and restart the session from the charger or operator app.",
+        "Try a different charging point."
+      ],
+      "if_unresolved": "Create a case with the time, location and any error shown."
+    },
+    {
+      "topic": "home_charging",
+      "error_code": null,
+      "title": "Home charging does not start",
+      "steps": [
+        "Check that the wallbox has power and shows no fault light; if it does, restart it at its circuit breaker.",
+        "Check the charging timer and charging target in the My BMW app or the car's menu.",
+        "If you use a third-party wallbox, check its own app for faults; BMW has no data from third-party wallboxes."
+      ],
+      "if_unresolved": "Create a case; for third-party wallboxes also contact the wallbox installer."
+    },
+    {
+      "topic": "app_connection",
+      "error_code": null,
+      "title": "My BMW app does not show the car / car not paired",
+      "steps": [
+        "Update the My BMW app to the latest version and log in again.",
+        "In the app, open Vehicle, then Add vehicle, and enter the VIN.",
+        "Confirm the pairing in the car: in the car's menu, open My BMW and confirm the request shown on screen.",
+        "Keep the car switched on with mobile reception for about five minutes after pairing."
+      ],
+      "if_unresolved": "Create a case so the connected-services team can check the account."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.env
+*.pdf
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+.claude/
+
+# Demo recordings: too large for GitHub (100 MB file limit), kept local
+demo/

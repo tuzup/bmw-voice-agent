@@ -1,0 +1,96 @@
+{
+  "_note": "Fictional demo data only. Order numbers are short so speech recognition handles them reliably.",
+  "customers": [
+    {
+      "customer_id": "C-001",
+      "first_name": "Sunny",
+      "surname": "George",
+      "order_no": "4711",
+      "vin_last6": "A47110",
+      "journey": "delivery delay (main demo)",
+      "delivery": {
+        "model": "BMW i5 eDrive40 Touring",
+        "status": "delayed",
+        "original_delivery_date": "2026-11-28",
+        "current_estimate": "2027-01-16",
+        "delay_reason": "A supplier shortage of a high-voltage wiring component held up final assembly. Production is now complete and the car is in outbound logistics.",
+        "dealer": "Demo dealer Munich"
+      },
+      "connected_services": {"data_available": false, "reason": "vehicle not yet delivered"},
+      "charging": {"data_available": false, "reason": "vehicle not yet delivered"},
+      "warranty": {"data_available": false, "reason": "vehicle not yet delivered"}
+    },
+    {
+      "customer_id": "C-002",
+      "first_name": "Elizabeth",
+      "surname": "Francis",
+      "order_no": "4712",
+      "vin_last6": "B47120",
+      "journey": "charging problem with system data and a playbook error code",
+      "delivery": {"model": "BMW iX1 xDrive30", "status": "delivered", "delivered_on": "2026-05-12"},
+      "charging": {
+        "data_available": true,
+        "sessions": [
+          {"time": "2026-12-17T18:42", "location": "public", "operator": "Highway fast charger, A7 services", "result": "failed", "error_code": "CHG-E41"},
+          {"time": "2026-12-15T08:10", "location": "public", "operator": "City fast charger, Hilden", "result": "failed", "error_code": "CHG-E41"},
+          {"time": "2026-12-12T21:05", "location": "home", "operator": "BMW Wallbox", "result": "completed", "error_code": null}
+        ]
+      },
+      "connected_services": {"data_available": true, "app_connection": "connected", "last_sync": "2026-12-18T07:55", "known_outages": []},
+      "warranty": {"data_available": true, "vehicle_warranty_until": "2028-05-11", "battery_warranty_until": "2034-05-11", "claims": []}
+    },
+    {
+      "customer_id": "C-003",
+      "first_name": "Francis",
+      "surname": "John",
+      "order_no": "4713",
+      "vin_last6": "C47130",
+      "journey": "charging problem without system data (agent must ask the caller)",
+      "delivery": {"model": "BMW i4 eDrive35", "status": "delivered", "delivered_on": "2025-09-03"},
+      "charging": {"data_available": false, "reason": "Connected services consent not given, so no charging data is transmitted."},
+      "connected_services": {"data_available": false, "reason": "Connected services consent not given."},
+      "warranty": {"data_available": true, "vehicle_warranty_until": "2027-09-02", "battery_warranty_until": "2033-09-02", "claims": []}
+    },
+    {
+      "customer_id": "C-004",
+      "first_name": "Tom",
+      "surname": "Miller",
+      "order_no": "4714",
+      "vin_last6": "D47140",
+      "journey": "My BMW app / connected services",
+      "delivery": {"model": "BMW X3 30e xDrive", "status": "delivered", "delivered_on": "2026-02-20"},
+      "charging": {"data_available": true, "sessions": [
+        {"time": "2026-12-16T22:30", "location": "home", "operator": "BMW Wallbox", "result": "completed", "error_code": null}
+      ]},
+      "connected_services": {
+        "data_available": true,
+        "app_connection": "not_paired",
+        "last_sync": "2026-12-09T19:12",
+        "note": "Vehicle was unpaired from the account on 2026-12-09 (new phone registered).",
+        "known_outages": [
+          {"service": "Remote climate control", "region": "DE", "since": "2026-12-18T06:00", "status": "investigating"}
+        ]
+      },
+      "warranty": {"data_available": true, "vehicle_warranty_until": "2028-02-19", "battery_warranty_until": "2032-02-19", "claims": []}
+    },
+    {
+      "customer_id": "C-005",
+      "first_name": "Anna",
+      "surname": "Huber",
+      "order_no": "4715",
+      "vin_last6": "E47150",
+      "journey": "warranty dispute",
+      "delivery": {"model": "BMW 330e Touring", "status": "delivered", "delivered_on": "2023-04-14"},
+      "charging": {"data_available": false, "reason": "Vehicle offline (telematics unit not reachable)."},
+      "connected_services": {"data_available": true, "app_connection": "connected", "last_sync": "2026-12-18T12:01", "known_outages": []},
+      "warranty": {
+        "data_available": true,
+        "vehicle_warranty_until": "2026-04-13",
+        "battery_warranty_until": "2029-04-13",
+        "claims": [
+          {"claim_no": "W-88231", "date": "2026-11-30", "component": "infotainment head unit", "status": "rejected", "reason": "Vehicle warranty expired on 2026-04-13; repair not covered."}
+        ]
+      }
+    }
+  ]
+}

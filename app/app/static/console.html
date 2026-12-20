@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Agent console – handovers</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Agent console – handover queue</h1>
+    <nav><a href="/">Call</a><a class="current" href="/console">Agent console</a></nav>
+  </header>
+  <main class="console">
+    <section>
+      <div class="queue-head">
+        <h2>Handover queue <span id="count"></span></h2>
+        <button id="clearBtn" class="plain" disabled>Clear all</button>
+        <span class="muted">P1 first, then oldest · refreshes every 3 s</span>
+      </div>
+      <ul id="queue" class="queue"></ul>
+    </section>
+    <section id="detail" class="card detail"><p class="muted">Select a handover.</p></section>
+  </main>
+  <script src="/static/console.js"></script>
+</body>
+</html>

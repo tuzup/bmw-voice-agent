@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BMW Customer Care – voice agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>BMW Customer Care – voice agent (prototype)</h1>
+    <nav><a class="current" href="/">Call</a><a href="/console">Agent console</a></nav>
+  </header>
+  <main class="call">
+    <section class="card chat">
+      <div class="toolbar">
+        <button id="callBtn">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span id="callLabel">Start call</span>
+        </button>
+        <span id="status">idle</span>
+        <div id="meter" hidden>Your mic <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+      </div>
+      <div id="transcript" class="transcript"></div>
+      <form id="textForm">
+        <input id="textInput" aria-label="Type instead of speaking" placeholder="Type instead of speaking (backup)" autocomplete="off" disabled>
+        <button id="textBtn" disabled>Send</button>
+      </form>
+    </section>
+    <aside class="card side">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabCustomers" aria-controls="panelCustomers" aria-selected="true">Demo customers</button>
+        <button role="tab" id="tabTools" aria-controls="panelTools" aria-selected="false">Tool calls <span id="toolCount"></span></button>
+      </div>
+      <!-- Demo aid only: a copy of mock_backends/backends/data/seed.json, keep the two in step. -->
+      <div role="tabpanel" id="panelCustomers" aria-labelledby="tabCustomers" class="panel">
+        <p class="muted">Fictional mock data. Give your name and order number when the agent asks.</p>
+        <ul class="customers">
+          <li><b>Sunny George</b> · 4711 · i5 eDrive40 Touring<span>Delivery delayed</span><q>My new car delivery is late.</q></li>
+          <li><b>Elizabeth Francis</b> · 4712 · iX1 xDrive30<span>Public charging fails</span><q>My car won't charge at a public charger, it shows CHG-E41.</q></li>
+          <li><b>Francis John</b> · 4713 · i4 eDrive35<span>Charging, no car data (first name Francis, surname John)</span><q>My car isn't charging properly.</q></li>
+          <li><b>Tom Miller</b> · 4714 · X3 30e<span>My BMW app not paired</span><q>My BMW app doesn't show my car.</q></li>
+          <li><b>Anna Huber</b> · 4715 · 330e Touring<span>Warranty claim rejected</span><q>You rejected my warranty claim and I don't accept that.</q></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="panelTools" aria-labelledby="tabTools" class="panel" hidden>
+        <ol id="tools"></ol>
+      </div>
+    </aside>
+  </main>
+  <audio id="agentAudio" autoplay></audio>
+  <script src="/static/call.js"></script>
+</body>
+</html>

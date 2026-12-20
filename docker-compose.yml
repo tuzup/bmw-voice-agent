@@ -1,0 +1,13 @@
+services:
+  app:
+    build: ./app
+    env_file: .env
+    environment:
+      MCP_URL: http://backends:8000/mcp
+    ports:
+      - "127.0.0.1:8100:8000"   # localhost only
+    depends_on: [backends]
+
+  backends:
+    # Mock BMW backends as an MCP server. No host port: only the app can reach it.
+    build: ./mock_backends
